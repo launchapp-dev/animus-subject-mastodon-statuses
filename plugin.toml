@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-mastodon-statuses"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Mastodon public statuses subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-mastodon-statuses"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "mastodon.status/list",
+  "mastodon.status/get",
+  "mastodon.status/schema",
+  "health/check",
+]
+subject_kinds = ["mastodon.status"]
+
+[[env]]
+key = "MASTODON_INSTANCE_URL"
+description = "Optional Mastodon instance URL. Defaults to https://mastodon.social."
+required = false
+
+[[env]]
+key = "MASTODON_TIMELINE"
+description = "Optional timeline mode: tag or public. Defaults to tag."
+required = false
+
+[[env]]
+key = "MASTODON_HASHTAG"
+description = "Optional hashtag for tag timeline. Defaults to opensource."
+required = false
+
+[[env]]
+key = "MASTODON_LOCAL"
+description = "Optional boolean local timeline filter."
+required = false
+
+[[env]]
+key = "MASTODON_REMOTE"
+description = "Optional boolean remote timeline filter."
+required = false
+
+[[env]]
+key = "MASTODON_ONLY_MEDIA"
+description = "Optional boolean media-only timeline filter."
+required = false
+
+[[env]]
+key = "MASTODON_ACCESS_TOKEN"
+description = "Optional Mastodon access token for instances that require authenticated reads."
+required = false
+
+[[env]]
+key = "MASTODON_QUERY"
+description = "Optional local text query applied to statuses."
+required = false
+
+[[env]]
+key = "MASTODON_LIMIT"
+description = "Optional maximum status count from 1 to 40. Defaults to 40."
+required = false
